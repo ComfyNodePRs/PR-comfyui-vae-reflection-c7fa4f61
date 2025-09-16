@@ -34,7 +34,7 @@ public class SwarmVAEReflection : Extension
         VAEReflectionGroup = new("VAE Reflection", Toggles: false, Open: false, IsAdvanced: true, OrderPriority: 8);
         VAEReflectionEnabled = T2IParamTypes.Register<bool>(new("Enable VAE Reflection",
             "Enables reflection padding mode in the conv layers for the VAE loaded.\nNote: It can cause issues if the VAE wasn't trained with reflection padding.",
-            "false", Group: VAEReflectionGroup));
+            "false", Group: VAEReflectionGroup, IgnoreIf: "false"));
 
         WorkflowGenerator.AddModelGenStep(g =>
         {
